@@ -86,7 +86,7 @@
       know: [
         'The data lives in BigQuery storage, not as files in your own bucket.',
         'Supports table clones and table snapshots.',
-        'Data governance tags (Preview) are a newer way to control column access by tag, alongside policy tags.',
+        'Column masking supports Policy tags, Data governance tags (Preview), or direct SQL data policies (one per column). Use direct SQL data policies to standardize across BigQuery and Iceberg REST tables.',
       ],
       bestFor: 'Analytics and BI where BigQuery is the main engine.',
       doc: DOCS + '/bigquery/docs/tables-intro',
@@ -132,6 +132,7 @@
         'Changing the files from outside BigQuery can break the table or lose data.',
         'Table clones, table snapshots and authorized views are not supported.',
         'BigQuery exports Iceberg version 2 metadata after each change.',
+        'Supports Policy tags, Data governance tags (Preview), or direct SQL data policies (one per column). Standardize on direct SQL data policies if you also use Iceberg REST tables.',
       ],
       bestFor: 'BigQuery-first teams that want their data in an open format they own.',
       doc: DOCS + '/bigquery/docs/biglake-iceberg-tables-in-bigquery',
@@ -177,6 +178,7 @@
         'Works with Parquet, ORC, Avro, CSV, JSON, Delta Lake and Iceberg files.',
         'Read-only: no INSERT, UPDATE or DELETE.',
         'Connector reads are not available for data in AWS or Azure.',
+        'Supports Policy tags, Data governance tags (Preview, Cloud Storage only — not Omni), or direct SQL data policies (one per column).',
       ],
       bestFor: 'Governed SQL access to raw files in a data lake.',
       doc: DOCS + '/bigquery/docs/biglake-intro',
@@ -316,7 +318,7 @@
         note: 'You set the rules with BigQuery SQL, and they apply to BigQuery queries. Turn on credential vending: other engines can then open a protected table only if the caller may see every row and every unmasked column.',
       },
       know: [
-        'Policy tags and data governance tags are not supported. You attach data policies to columns with BigQuery SQL.',
+        'Policy tags and Data governance tags (Preview) are not supported. Attach BigQuery data policies via 4-part P.C.N.T SQL DDL — the one column-level option that works across both Iceberg REST and BigQuery tables.',
         'Without credential vending, anyone with bucket access can read the files and skip the rules.',
         'Iceberg views are in Preview and work from open engines only.',
         'Existing Spark or Flink setups tied to 3-part BigQuery dataset names (project.dataset.table) can still use the legacy custom Iceberg catalog plugin (BigQueryMetastoreCatalog), but Google recommends this Iceberg REST endpoint for all new workloads.',
@@ -456,11 +458,13 @@
     { label: 'Lakehouse runtime catalog', url: DOCS + '/lakehouse/docs/about-lakehouse-catalogs' },
     { label: 'Custom Iceberg catalog for BigQuery (Legacy)', url: DOCS + '/lakehouse/docs/about-custom-iceberg-catalog-endpoint' },
     { label: 'Row-level and column-level security for Iceberg tables', url: DOCS + '/lakehouse/docs/fine-grained-access-control' },
+    { label: 'Control access with tags (Data governance tags)', url: DOCS + '/bigquery/docs/tags' },
     { label: 'Apache Hive catalog endpoint', url: DOCS + '/lakehouse/docs/about-spark-hive-metastore' },
     { label: 'Cross-cloud data access', url: DOCS + '/lakehouse/docs/about-cross-cloud-data-access' },
+    { label: 'Dataplex Universal Catalog (Knowledge Catalog)', url: DOCS + '/dataplex/docs/introduction' },
   ];
 
-  const DATA = { NEED_GROUPS, NEEDS, TYPES, TIPS, SOURCES, CHECKED_ON: '23 November 2026' };
+  const DATA = { NEED_GROUPS, NEEDS, TYPES, TIPS, SOURCES, CHECKED_ON: '1 December 2026' };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
   else /** @type {any} */ (root).TABLE_DATA = DATA;
